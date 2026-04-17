@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图片压缩工具</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <path d="M21 15l-5-5L5 21"/>
+        </svg>
+        <span class="logo-text">图片压缩工具</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <!-- Upload Section -->
+      <section class="upload-section">
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-content">
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17,8 12,3 7,8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <p class="upload-text">拖拽图片到此处或 <span class="upload-link">点击上传</span></p>
+            <p class="upload-hint">支持 JPG、PNG、WebP、GIF 格式，单次最多 10 张，单个文件最大 20MB</p>
+          </div>
+          <input type="file" id="fileInput" multiple accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section class="settings-section" id="settingsSection" style="display: none;">
+        <div class="settings-card">
+          <h3 class="settings-title">压缩设置</h3>
+
+          <div class="setting-group">
+            <label class="setting-label">压缩质量</label>
+            <div class="quality-buttons">
+              <button class="quality-btn" data-quality="90">高质量 90%</button>
+              <button class="quality-btn active" data-quality="70">中等 70%</button>
+              <button class="quality-btn" data-quality="50">低质量 50%</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">自定义质量</label>
+            <div class="slider-container">
+              <input type="range" id="qualitySlider" class="quality-slider" min="1" max="100" value="70">
+              <span class="slider-value" id="sliderValue">70%</span>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <label class="setting-label">输出格式</label>
+            <div class="format-buttons">
+              <button class="format-btn active" data-format="original">保持原格式</button>
+              <button class="format-btn" data-format="webp">转为 WebP</button>
+              <button class="format-btn" data-format="jpeg">转为 JPG</button>
+            </div>
+          </div>
+
+          <button class="compress-btn" id="compressBtn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+              <polyline points="17,21 17,13 7,13 7,21"/>
+              <polyline points="7,3 7,8 15,8"/>
+            </svg>
+            开始压缩
+          </button>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-section" id="resultsSection" style="display: none;">
+        <div class="results-header">
+          <h3 class="results-title">压缩结果</h3>
+          <div class="results-actions">
+            <button class="action-btn download-all-btn" id="downloadAllBtn" disabled>
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7,10 12,15 17,10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              批量下载
+            </button>
+            <button class="action-btn clear-btn" id="clearBtn">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3,6 5,6 21,6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+              清除全部
+            </button>
+          </div>
+        </div>
+
+        <div class="results-list" id="resultsList">
+          <!-- Results will be inserted here -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>图片压缩工具 &copy; 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
